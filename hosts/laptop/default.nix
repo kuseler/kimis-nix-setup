@@ -175,4 +175,6 @@
     "lp"
     "scanner"
   ];
+
+  system.stateVersion = "25.11";
 }

@@ -87,6 +87,4 @@
   };
 
   services.openssh.enable = lib.mkDefault true;
-
-  system.stateVersion = "25.05";
 }

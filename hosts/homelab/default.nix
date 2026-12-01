@@ -57,4 +57,6 @@
   environment.systemPackages = with pkgs; [
     nfs-utils
   ];
+
+  system.stateVersion = "25.05";
 }
