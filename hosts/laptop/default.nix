@@ -71,7 +71,6 @@
 
   # Bridge Sway into graphical-session.target so systemd user services (polkit agent) start under Sway
   systemd.user.targets.sway-session = {
-    description = "Sway compositor session";
     documentation = [ "man:systemd.special(7)" ];
     bindsTo = [ "graphical-session.target" ];
     wants = [ "graphical-session-pre.target" ];

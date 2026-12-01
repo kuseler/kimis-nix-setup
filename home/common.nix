@@ -78,7 +78,7 @@
     extraConfig = ''
       bind u {
         capture-pane -J
-        display-popup -w 80% -h 60% -T "Debug URL Viewer" "sh -c 'tmux show-buffer | ${pkgs.urlview}/bin/urlview; echo; echo Press ENTER to close...; read'"
+        display-popup -w 80% -h 60% -T "Debug URL Viewer" "sh -c 'tmux show-buffer | ${pkgs.urlscan}/bin/urlscan; echo; echo Press ENTER to close...; read'"
       }
       bind -T copy-mode-vi v send-keys -X begin-selection
       bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel

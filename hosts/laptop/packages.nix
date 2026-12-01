@@ -33,7 +33,6 @@
     htop
     rclone
     rsync
-    urlview
 
     # --- Browsers & Productivity ---
     firefox
@@ -49,6 +48,7 @@
     vlc
     qbittorrent
     ncspot
+    urlscan
 
     # --- Terminal Toys ---
     cowsay
