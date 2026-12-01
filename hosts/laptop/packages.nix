@@ -76,10 +76,7 @@
     python3
     pipx
     poetry
-    kubectl
-    kubernetes-helm
     kustomize
-    fluxcd
     minikube
     terraform
     terraform-plugin-docs

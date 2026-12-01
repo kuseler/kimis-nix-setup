@@ -19,6 +19,10 @@
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages;
   hardware.enableRedistributableFirmware = true;
 
+  # Restrict ESP permissions to silence systemd-boot random-seed warning
+  # without hand-editing auto-generated hardware-configuration.nix
+  fileSystems."/boot".options = lib.mkForce [ "fmask=0077" "dmask=0077" ];
+
   # Shell (laptop disables system ohMyZsh and uses Home Manager's oh-my-zsh instead)
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
@@ -61,7 +65,28 @@
     tree
     wget
     k9s
+    k3s
+    kubectl
+    fluxcd
+    (wrapHelm kubernetes-helm {
+      plugins = with pkgs.kubernetes-helmPlugins; [
+        helm-secrets
+        helm-diff
+        helm-s3
+        helm-git
+      ];
+    })
   ];
 
+  services.k3s = {
+    enable = lib.mkDefault true;
+    role = lib.mkDefault "server";
+    extraFlags = [
+      "--write-kubeconfig-mode=644"
+    ];
+  };
+
   services.openssh.enable = lib.mkDefault true;
+
+  system.stateVersion = "25.05";
 }

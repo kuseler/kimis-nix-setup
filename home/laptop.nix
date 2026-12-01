@@ -5,8 +5,6 @@
     ./common.nix
   ];
 
-  home.stateVersion = "25.11";
-
   programs.kitty = {
     enable = true;
     settings = {

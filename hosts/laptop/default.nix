@@ -41,10 +41,6 @@
     NIXOS_OZONE_WL = "1";
   };
 
-  # Restrict ESP permissions to silence systemd-boot random-seed warning
-  # without hand-editing auto-generated hardware-configuration.nix
-  fileSystems."/boot".options = lib.mkForce [ "fmask=0077" "dmask=0077" ];
-
   # Virtual webcam (v4l2loopback)
   boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
   boot.kernelModules = [ "v4l2loopback" ];
@@ -153,6 +149,8 @@
 
   # Containers, VPN, Flatpak, Gaming
   virtualisation.docker.enable = true;
+  # Keep k3s installed/configured for local testing, but do not auto-start on boot
+  systemd.services.k3s.wantedBy = lib.mkForce [ ];
   services.tailscale.enable = true;
   services.flatpak.enable = true;
   programs.steam.enable = true;
@@ -177,6 +175,4 @@
     "lp"
     "scanner"
   ];
-
-  system.stateVersion = "25.11";
 }

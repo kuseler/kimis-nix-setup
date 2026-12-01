@@ -3,6 +3,7 @@
 {
   home.username = "kimi";
   home.homeDirectory = "/home/kimi";
+  home.stateVersion = "25.05";
 
   programs.git = {
     enable = true;
