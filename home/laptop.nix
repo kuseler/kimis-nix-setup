@@ -5,6 +5,8 @@
     ./common.nix
   ];
 
+  home.stateVersion = "25.11";
+
   programs.kitty = {
     enable = true;
     settings = {
@@ -166,8 +168,14 @@
     };
   };
 
+  # Required for GTK4 / libadwaita / portal dark-mode detection
+  dconf.settings."org/gnome/desktop/interface" = {
+    color-scheme = "prefer-dark";
+  };
+
   xdg.userDirs = {
     enable = true;
+    createDirectories = true;
     setSessionVariables = false;
   };
 

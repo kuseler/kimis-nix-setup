@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ lib, pkgs, inputs, ... }:
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -6,16 +6,9 @@
   # Registry pinning: ensure 'nix shell nixpkgs#package' uses the same version as the system
   nix.registry.nixpkgs.flake = inputs.nixpkgs;
 
-  services.comin = {
-    enable = lib.mkDefault true;
-    remotes = [
-      {
-        name = "origin";
-        url = "https://github.com/kuseler/kimis-nix-setup.git";
-        branches.main.name = "master";
-      }
-    ];
-  };
+  # Localization & timezone defaults (override per-host if needed)
+  time.timeZone = lib.mkDefault "Europe/Berlin";
+  i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
 
   # Bootloader & kernel
   boot.loader.systemd-boot = {
@@ -23,10 +16,10 @@
     configurationLimit = lib.mkDefault 10;
   };
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+  boot.kernelPackages = lib.mkDefault pkgs.linuxPackages;
   hardware.enableRedistributableFirmware = true;
 
-  # Zsh + Oh My Zsh (system-wide default for homelab; laptop disables ohMyZsh and uses Home Manager)
+  # Shell (laptop disables system ohMyZsh and uses Home Manager's oh-my-zsh instead)
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
@@ -35,10 +28,6 @@
     theme = "agnoster";
     plugins = [ "git" "sudo" "kubectl" ];
   };
-
-  programs.zsh.interactiveShellInit = lib.mkIf config.programs.zsh.ohMyZsh.enable ''
-    export ZSH=${pkgs.oh-my-zsh}/share/oh-my-zsh/
-  '';
 
   # User account
   users.users.kimi = {
@@ -60,7 +49,7 @@
     fastfetch
     btop
     curl
-    dnsutils
+    bind.dnsutils
     iperf3
     neovim
     git
@@ -75,6 +64,4 @@
   ];
 
   services.openssh.enable = lib.mkDefault true;
-
-  system.stateVersion = "25.05";
 }

@@ -19,14 +19,13 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/laptop/default.nix
-          comin.nixosModules.comin
           home-manager.nixosModules.home-manager
           {
             home-manager = {
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
-              users.kimi = import ./home/laptop.nix;
+              users.kimi = ./home/laptop.nix;
             };
           }
         ];

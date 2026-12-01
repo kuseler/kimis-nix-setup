@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -6,21 +6,41 @@
     ./hardware-configuration.nix
   ];
 
+  networking.hostName = "homelab";
+
+  services.comin = {
+    enable = true;
+    remotes = [
+      {
+        name = "origin";
+        url = "https://github.com/kuseler/kimis-nix-setup.git";
+        branches.main.name = "master";
+      }
+    ];
+  };
+
   boot.initrd.kernelModules = [ "amdgpu" ];
+
+  # Restrict ESP permissions to silence systemd-boot random-seed warning
+  # without hand-editing auto-generated hardware-configuration.nix
+  fileSystems."/boot".options = lib.mkForce [ "fmask=0077" "dmask=0077" ];
 
   fileSystems."/export/nas" = {
     device = "/mnt/nas";
-    options = [ "bind" ];
+    fsType = "none";
+    options = [ "bind" "nofail" ];
   };
 
-  services.nfs.server.enable = true;
-  services.nfs.server.exports = ''
-    /export/nas         nas.fritz.box(rw,fsid=0,no_subtree_check)
-  '';
+  services.nfs.server = {
+    enable = true;
+    exports = ''
+      /export/nas nas.fritz.box(rw,fsid=0,no_subtree_check)
+    '';
+  };
 
   services.k3s = {
     enable = true;
-    role = "server";  # Use "agent" if this is a worker node joininig a cluster
+    role = "server"; # Use "agent" if this is a worker node joining a cluster
     # Makes the kubeconfig readable so you don't always need sudo for kubectl
     extraFlags = [
       "--write-kubeconfig-mode=644"
@@ -32,20 +52,33 @@
     ];
   };
 
-  networking.firewall.allowedTCPPorts = [ 6443 ];
-  networking.firewall.allowedUDPPorts = [ 8472 ];
-  networking.hostName = "homelab";
+  networking.firewall = {
+    trustedInterfaces = [ "cni0" "flannel.1" ];
+    allowedTCPPorts = [
+      2049  # NFSv4
+      6443  # K3s API server
+      10250 # Kubelet / metrics-server
+    ];
+    allowedUDPPorts = [
+      8472 # Flannel VXLAN
+    ];
+  };
 
   environment.systemPackages = with pkgs; [
+    k3s
+    kubectl
     nfs-utils
     fluxcd
-  (wrapHelm kubernetes-helm {
-        plugins = with pkgs.kubernetes-helmPlugins; [
-          helm-secrets
-          helm-diff
-          helm-s3
-          helm-git
-        ];
-      })
+    (wrapHelm kubernetes-helm {
+      plugins = with pkgs.kubernetes-helmPlugins; [
+        helm-secrets
+        helm-diff
+        helm-s3
+        helm-git
+      ];
+    })
   ];
+
+  # Never change on an existing installation
+  system.stateVersion = "25.05";
 }

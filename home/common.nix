@@ -3,7 +3,6 @@
 {
   home.username = "kimi";
   home.homeDirectory = "/home/kimi";
-  home.stateVersion = "25.05";
 
   programs.git = {
     enable = true;
@@ -29,6 +28,8 @@
 
   programs.zsh = {
     enable = true;
+    # Oh My Zsh initializes compinit itself; disable HM's duplicate compinit pass
+    enableCompletion = false;
     oh-my-zsh = {
       enable = true;
       theme = "agnoster";
@@ -76,7 +77,7 @@
     extraConfig = ''
       bind u {
         capture-pane -J
-        display-popup -w 80% -h 60% -T "Debug URL Viewer" "sh -c 'tmux show-buffer | urlview; echo; echo Press ENTER to close...; read'"
+        display-popup -w 80% -h 60% -T "Debug URL Viewer" "sh -c 'tmux show-buffer | ${pkgs.urlview}/bin/urlview; echo; echo Press ENTER to close...; read'"
       }
       bind -T copy-mode-vi v send-keys -X begin-selection
       bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
@@ -122,7 +123,7 @@
     jsxSingleQuote = false;
     trailingComma = "all";
     bracketSpacing = true;
-    jsxBracketSameLine = true;
+    bracketSameLine = true;
     arrowParens = "avoid";
     endOfLine = "auto";
   };

@@ -13,7 +13,6 @@
     brightnessctl
     playerctl
     networkmanagerapplet
-    polkit_gnome
     xwayland-satellite
     grim
     slurp
@@ -84,7 +83,6 @@
     minikube
     terraform
     terraform-plugin-docs
-    docker-buildx
     qmk
     vial
 
@@ -92,7 +90,7 @@
     nmap
     macchanger
     openvpn
-    protonvpn-gui
+    proton-vpn
     shadowsocks-rust
 
     # --- LaTeX & Docs ---
