@@ -11,6 +11,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixvim = {
+      url = "github:nix-community/nixvim";
+    };
   };
 
   outputs = { nixpkgs, comin, home-manager, ... }@inputs: {
@@ -25,6 +28,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               backupFileExtension = "backup";
+              sharedModules = [ inputs.nixvim.homeModules.nixvim ];
               users.kimi = ./home/laptop.nix;
             };
           }

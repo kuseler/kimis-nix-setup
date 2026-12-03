@@ -128,7 +128,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
   };
 
   # Peripherals, Bluetooth, Printing, Scanning, Fingerprint, Keyboards, MTP

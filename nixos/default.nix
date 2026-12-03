@@ -55,7 +55,6 @@
     curl
     bind.dnsutils
     iperf3
-    neovim
     git
     jq
     ripgrep

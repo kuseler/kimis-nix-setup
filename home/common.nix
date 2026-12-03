@@ -85,6 +85,50 @@
     '';
   };
 
+  programs.nixvim = {
+    enable = true;
+    globals.mapleader = " ";
+
+    colorschemes.kanagawa = {
+      enable = true;
+      settings.theme = "lotus";
+    };
+
+    plugins = {
+      treesitter = {
+        enable = true;
+        settings = {
+          highlight.enable = true;
+          indent.enable = true;
+        };
+      };
+
+      lsp = {
+        enable = true;
+        servers = {
+          rust_analyzer = {
+            enable = true;
+            installCargo = false;
+            installRustc = false;
+          };
+          gopls.enable = true;
+        };
+      };
+
+      neo-tree.enable = true;
+      web-devicons.enable = true;
+    };
+
+    keymaps = [
+      {
+        mode = "n";
+        key = "<leader>e";
+        action = "<cmd>Neotree toggle<cr>";
+        options.desc = "Toggle file explorer";
+      }
+    ];
+  };
+
   programs.k9s = {
     enable = true;
     aliases = {
