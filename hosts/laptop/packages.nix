@@ -70,7 +70,6 @@
     go
     nodejs
     pnpm
-    rustup
     cmake
     ninja
     python3

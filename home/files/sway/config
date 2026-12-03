@@ -10,7 +10,7 @@ set $right l
 # Your preferred terminal emulator
 set $term kitty
 # Your preferred application launcher
-set $menu wmenu-run
+set $menu wmenu-run -i
 #set $menu j4-dmenu-desktop --case-insensitive --dmenu="(cat ; stest -flx \$(echo \$PATH | tr ':' ' ') | sort -u) | wmenu"
 # set $menu ~/.local/bin/menu-runner
 

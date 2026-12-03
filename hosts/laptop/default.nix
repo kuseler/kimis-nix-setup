@@ -55,14 +55,19 @@
     ohMyZsh.enable = false;
   };
 
-  # Allow dynamically-linked prebuilt binaries/wheels (pipx, poetry, pnpm, rustup)
+  # Allow dynamically-linked prebuilt binaries/wheels (pipx, poetry, pnpm)
   programs.nix-ld.enable = true;
 
   # Required for GTK4/libadwaita color-scheme, gvfs, and portal GSettings
   programs.dconf.enable = true;
 
   # Wayland compositors & display manager
-  services.displayManager.ly.enable = true;
+  services.displayManager.ly = {
+    enable = true;
+    settings = {
+      animation = "doom";
+    };
+  };
   programs.niri.enable = true;
   programs.sway = {
     enable = true;
