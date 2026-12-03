@@ -49,7 +49,7 @@
 
   environment.systemPackages = with pkgs; [
     github-copilot-cli
-    gemini-cli
+    antigravity-cli
     fastfetch
     btop
     curl
