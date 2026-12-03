@@ -64,6 +64,10 @@
     zip
     tree
     wget
+    rustc
+    cargo
+    rustfmt
+    clippy
     k9s
     k3s
     kubectl
