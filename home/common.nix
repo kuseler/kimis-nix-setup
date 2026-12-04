@@ -87,7 +87,13 @@
 
   programs.nixvim = {
     enable = true;
+    nixpkgs.config.allowUnfree = true;
     globals.mapleader = " ";
+
+    opts = {
+      number = true;
+      relativenumber = true;
+    };
 
     colorschemes.kanagawa = {
       enable = true;
@@ -112,6 +118,36 @@
             installRustc = false;
           };
           gopls.enable = true;
+          ltex_plus.enable = true;
+        };
+      };
+
+      mini-pairs.enable = true;
+
+      copilot-lua = {
+        enable = true;
+        settings = {
+          suggestion.enabled = false;
+          panel.enabled = false;
+        };
+      };
+
+      blink-cmp-copilot.enable = true;
+
+      blink-cmp = {
+        enable = true;
+        settings = {
+          sources = {
+            default = [ "lsp" "path" "snippets" "buffer" "copilot" ];
+            providers = {
+              copilot = {
+                name = "copilot";
+                module = "blink-cmp-copilot";
+                score_offset = 100;
+                async = true;
+              };
+            };
+          };
         };
       };
 

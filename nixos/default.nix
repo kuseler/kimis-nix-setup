@@ -63,6 +63,7 @@
     zip
     tree
     wget
+    gcc
     rustc
     cargo
     rustfmt
