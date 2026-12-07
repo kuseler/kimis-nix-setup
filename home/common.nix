@@ -87,6 +87,7 @@
 
   programs.nixvim = {
     enable = true;
+    nixpkgs.source = pkgs.path;
     nixpkgs.config.allowUnfree = true;
     globals.mapleader = " ";
 

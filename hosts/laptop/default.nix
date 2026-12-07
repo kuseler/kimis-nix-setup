@@ -94,7 +94,7 @@
     fprintAuth = false;
     enableGnomeKeyring = true;
   };
-  security.pam.services.waylock.fprintAuth = false;
+  security.pam.services.swaylock.fprintAuth = false;
 
   xdg.portal = {
     enable = true;

@@ -4,7 +4,7 @@
   environment.systemPackages = with pkgs; [
     # --- Wayland / WM / Desktop ---
     # (kitty, waybar, and mako are installed/configured via Home Manager)
-    waylock
+    swaylock
     wmenu
     j4-dmenu-desktop
     wdisplays
