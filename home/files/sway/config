@@ -16,8 +16,8 @@ set $menu wmenu-run -i
 
 ### Output configuration
 #
-# Solid background (replace with a local wallpaper path if desired)
-output * bg #1d2021 solid_color
+# Wallpaper background
+output * bg ~/Pictures/wallpapers/nixos-wallpaper.png fill
 #
 # Example configuration:
 #

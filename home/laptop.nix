@@ -191,6 +191,7 @@
   xdg.configFile = {
     "niri/config.kdl".source = ./files/niri/config.kdl;
     "sway/config".source = ./files/sway/config;
+    "swaylock/config".source = ./files/swaylock/config;
     "fontconfig/fonts.conf".source = ./files/fontconfig/fonts.conf;
   };
 
