@@ -150,13 +150,13 @@
   hardware.keyboard.qmk.enable = true;
   services.udev.packages = [ pkgs.vial ];
 
-  # Containers, VPN, Flatpak, Gaming
-  virtualisation.docker.enable = true;
-  # Keep k3s installed/configured for local testing, but do not auto-start on boot
-  systemd.services.k3s.wantedBy = lib.mkForce [ ];
+  # Containers & VPN
+  virtualisation.docker = {
+    enable = true;
+    enableOnBoot = false;
+  };
+  services.k3s.enable = false;
   services.tailscale.enable = true;
-  services.flatpak.enable = true;
-  programs.steam.enable = true;
 
   # Fonts (including CJK for zsh special characters and Iosevka for Waybar)
   fonts.packages = with pkgs; [

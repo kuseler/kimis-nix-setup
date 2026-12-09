@@ -76,7 +76,7 @@
     pipx
     poetry
     kustomize
-    minikube
+    k3d
     terraform
     terraform-plugin-docs
     qmk
