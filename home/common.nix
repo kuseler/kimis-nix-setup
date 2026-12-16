@@ -119,7 +119,7 @@
             installRustc = false;
           };
           gopls.enable = true;
-          ltex_plus.enable = true;
+          codebook.enable = true;
         };
       };
 
@@ -194,6 +194,10 @@
       };
     };
   };
+
+  xdg.configFile."codebook/codebook.toml".text = ''
+    dictionaries = ["en_us", "de"]
+  '';
 
   home.file.".prettierrc".text = builtins.toJSON {
     printWidth = 80;
