@@ -15,6 +15,14 @@
     macAddress = "b0:5c:da:2a:3d:e2";
   };
 
+  # Homelab hosts the LAN DNS server inside k3s; keep external fallback
+  # resolvers and ignore DHCP DNS so k3s upgrades and HAOS init don't
+  # deadlock waiting on k3s DNS.
+  networking.nameservers = [ "192.168.1.1" "1.1.1.1" "9.9.9.9" ];
+  networking.dhcpcd.extraConfig = ''
+    nohook resolv.conf
+  '';
+
   services.comin = {
     enable = true;
     remotes = [
