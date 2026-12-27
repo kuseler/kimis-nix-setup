@@ -4,9 +4,16 @@
   imports = [
     ../../nixos
     ./hardware-configuration.nix
+    ./haos.nix
   ];
 
   networking.hostName = "homelab";
+  networking.useDHCP = false;
+  networking.bridges.br0.interfaces = [ "eno1" ];
+  networking.interfaces.br0 = {
+    useDHCP = true;
+    macAddress = "b0:5c:da:2a:3d:e2";
+  };
 
   services.comin = {
     enable = true;
