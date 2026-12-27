@@ -26,18 +26,15 @@ let
       if [ ! -f "${diskImage}" ]; then
         rm -f "${diskImage}.xz.tmp" "${diskImage}.tmp"
 
-        url="$(
-          curl -fsSL https://api.github.com/repos/home-assistant/operating-system/releases/latest \
-            | jq -r '.assets[] | select(.name | test("^haos_ova-[0-9].*\\.qcow2\\.xz$")) | .browser_download_url' \
-            | head -n 1
-        )"
+        version="$(curl -fsSL https://version.home-assistant.io/stable.json | jq -r '.hassos.ova // empty')"
 
-        if [ -z "$url" ]; then
-          echo "Failed to resolve latest HAOS qcow2.xz download URL from GitHub releases API" >&2
+        if [ -z "$version" ]; then
+          echo "Failed to resolve latest stable HAOS OVA version from version.home-assistant.io" >&2
           exit 1
         fi
 
-        echo "Downloading HAOS image from $url"
+        url="https://github.com/home-assistant/operating-system/releases/download/$version/haos_ova-$version.qcow2.xz"
+        echo "Downloading HAOS $version from $url"
         curl -fsSL "$url" -o "${diskImage}.xz.tmp"
         xz -d -c "${diskImage}.xz.tmp" > "${diskImage}.tmp"
         qemu-img resize "${diskImage}.tmp" 64G
